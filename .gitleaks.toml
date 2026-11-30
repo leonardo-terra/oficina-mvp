@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# O relatório do ZAP lista URLs do ambiente local, e a regra genérica lê "api:8080/..." como uma chave.
+# A exceção vale só para essas linhas desse arquivo: as duas condições precisam ser verdadeiras.
+[[allowlists]]
+description = "URLs locais no relatório do OWASP ZAP"
+condition = "AND"
+paths = ['''^docs/seguranca/evidencias/zap-relatorio\.md$''']
+regexTarget = "line"
+regexes = ['''http://api:8080/''']
