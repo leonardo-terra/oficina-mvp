@@ -42,7 +42,7 @@
 | Linguagem ubíqua e glossário | ✅ | `docs/ddd/linguagem-ubiqua.md` |
 | Relação com o código | ✅ | `docs/ddd/rastreabilidade.md` |
 | Diagramas pedidos nas aulas de DDD | ⏳ conferir com o material da disciplina | — |
-| Quadro no Miro com acesso sem pedir permissão | ⏳ link no README, falta liberar a visualização por link e conferir em janela anônima | https://miro.com/app/board/uXjVEIQd2Oo=/ |
+| Quadro no Miro com acesso sem pedir permissão | ✅ aberto sem login em 30/11/2026 (repetir antes do envio) | https://miro.com/app/board/uXjVEIQd2Oo=/ |
 | `docs/ddd/event-storming.pdf` e `docs/ddd/diagramas.pdf` exportados | ⏳ | — |
 
 ## 5. Funcionalidades
