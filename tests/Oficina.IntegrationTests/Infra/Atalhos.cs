@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Oficina.IntegrationTests.Infra;
 
@@ -49,6 +50,35 @@ internal static class Atalhos
     }
 
     public static object Item(Guid id, int quantidade = 1) => new { id, quantidade };
+
+    public static async Task<OsAberta> AbrirOsAguardandoAsync(
+        this HttpClient http, object[]? servicos = null, object[]? pecas = null)
+    {
+        var os = await http.AbrirOsAsync(servicos, pecas);
+        await http.AcaoAsync(os.Id, "diagnostico");
+        await http.AcaoAsync(os.Id, "orcamento");
+        return os;
+    }
+
+    public static Task<HttpResponseMessage> AprovarAsync(this HttpClient anonimo, OsAberta os) =>
+        anonimo.PostAsJsonAsync(
+            $"/api/acompanhamento/{os.Codigo}/orcamento/aprovacao", new { documento = os.Documento });
+
+    public static async Task<int> SaldoAsync(this HttpClient http, Guid itemId) =>
+        (await (await http.GetAsync($"/api/itens-estoque/{itemId}")).JsonAsync()).GetProperty("saldo").GetInt32();
+
+    public static async Task<JsonElement[]> SaidasAsync(this HttpClient http, Guid itemId)
+    {
+        var pagina = await (await http.GetAsync($"/api/itens-estoque/{itemId}/movimentacoes?tamanho=100")).JsonAsync();
+        return [.. pagina.GetProperty("itens").EnumerateArray().Where(m => m.GetProperty("tipo").GetString() == "Saida")];
+    }
+
+    public static async Task<JsonElement> AcompanharAsync(this HttpClient anonimo, OsAberta os)
+    {
+        var resposta = await anonimo.GetAsync($"/api/acompanhamento/{os.Codigo}");
+        await resposta.EsperarAsync(HttpStatusCode.OK);
+        return await resposta.JsonAsync();
+    }
 
     /// <summary>POST sem corpo para uma ação da OS, exigindo o status HTTP informado.</summary>
     public static async Task<HttpResponseMessage> AcaoAsync(

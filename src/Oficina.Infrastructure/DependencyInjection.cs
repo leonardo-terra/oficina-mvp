@@ -7,6 +7,8 @@ using Oficina.Application.Cadastro;
 using Oficina.Application.Catalogo;
 using Oficina.Application.Comum;
 using Oficina.Application.Estoque;
+using Oficina.Domain.Atendimento;
+using Oficina.Infrastructure.Notificacoes;
 using Oficina.Infrastructure.Persistencia;
 using Oficina.Infrastructure.Persistencia.Repositorios;
 using Oficina.Infrastructure.Seguranca;
@@ -37,6 +39,8 @@ public static class DependencyInjection
         servicos.AddScoped<IServicoCatalogoRepository, ServicoCatalogoRepository>();
         servicos.AddScoped<IItemEstoqueRepository, ItemEstoqueRepository>();
         servicos.AddScoped<IOrdemServicoRepository, OrdemServicoRepository>();
+        servicos.AddSingleton<INotificadorCliente, NotificadorLog>();
+        servicos.AddScoped<IManipuladorEvento<OrcamentoGerado>, NotificarOrcamentoGerado>();
         return servicos;
     }
 }

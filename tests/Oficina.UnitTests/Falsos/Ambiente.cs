@@ -31,6 +31,9 @@ internal sealed class Ambiente
     public OrdemServicoService Servico =>
         new(Ordens, Clientes, Veiculos, Servicos, Itens, Uow, TimeProvider.System);
 
+    public AcompanhamentoService Acompanhamento =>
+        new(Ordens, Clientes, Veiculos, Itens, Uow, TimeProvider.System);
+
     public Cliente NovoCliente(string documento)
     {
         var cliente = Cliente.Criar("Ana", Documento.Criar(documento), Email.Criar("ana@exemplo.com"), "11999990000");

@@ -27,6 +27,7 @@ builder.Services.AddScoped<VeiculoService>();
 builder.Services.AddScoped<ServicoCatalogoService>();
 builder.Services.AddScoped<EstoqueService>();
 builder.Services.AddScoped<OrdemServicoService>();
+builder.Services.AddScoped<AcompanhamentoService>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));

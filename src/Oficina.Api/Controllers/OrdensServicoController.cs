@@ -41,6 +41,30 @@ public sealed class OrdensServicoController(OrdemServicoService servico) : Contr
     public async Task<IActionResult> RemoverServico(Guid id, Guid servicoId, CancellationToken ct) =>
         Ok(await servico.RemoverServicoAsync(id, servicoId, ct));
 
+    /// <summary>Conclui o diagnóstico e gera o orçamento (→ Aguardando aprovação).</summary>
+    [HttpPost("{id:guid}/orcamento")]
+    [ProducesResponseType<OrcamentoDto>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GerarOrcamento(Guid id, CancellationToken ct) =>
+        Ok(await servico.GerarOrcamentoAsync(id, ct));
+
+    /// <summary>Encerra a OS cujo último orçamento foi rejeitado (→ Finalizada).</summary>
+    [HttpPost("{id:guid}/encerramento-sem-execucao")]
+    [ProducesResponseType<OsItensDto>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> EncerrarSemExecucao(Guid id, CancellationToken ct) =>
+        Ok(await servico.EncerrarSemExecucaoAsync(id, ct));
+
+    /// <summary>Finaliza a execução (Em execução → Finalizada).</summary>
+    [HttpPost("{id:guid}/finalizacao")]
+    [ProducesResponseType<OsItensDto>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Finalizar(Guid id, CancellationToken ct) =>
+        Ok(await servico.FinalizarAsync(id, ct));
+
+    /// <summary>Registra a entrega do veículo (Finalizada → Entregue).</summary>
+    [HttpPost("{id:guid}/entrega")]
+    [ProducesResponseType<OsItensDto>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> RegistrarEntrega(Guid id, CancellationToken ct) =>
+        Ok(await servico.RegistrarEntregaAsync(id, ct));
+
     /// <summary>Remove uma peça ou insumo da OS.</summary>
     [HttpDelete("{id:guid}/pecas/{itemId:guid}")]
     [ProducesResponseType<OsItensDto>(StatusCodes.Status200OK)]
