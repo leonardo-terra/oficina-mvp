@@ -15,7 +15,10 @@ public enum TipoLinha
     Peca,
 }
 
-/// <summary>Fotografia dos itens e preços no momento em que o diagnóstico foi concluído.</summary>
+/// <summary>
+/// Fotografia das linhas da OS quando o diagnóstico é concluído. O preço de cada linha é o que
+/// foi copiado quando o item entrou na OS; mudanças posteriores no catálogo não o alteram.
+/// </summary>
 public sealed class Orcamento : Entidade
 {
     private readonly List<LinhaOrcamento> _linhas = [];

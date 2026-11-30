@@ -11,8 +11,8 @@ comando, evento e política com o código está em [rastreabilidade.md](rastreab
 |---|---|---|---|---|---|---|
 | 1 | Administrador | Abrir OS (documento, veículo, itens) | OrdemServico, Veiculo | `OrdemServicoAberta` | O cliente precisa existir. Placa nova cria o veículo na mesma transação; placa existente tem de ser do cliente. Nasce **Recebida** com código de acompanhamento | Iniciar diagnóstico |
 | 2 | Administrador | Iniciar diagnóstico | OrdemServico | `DiagnosticoIniciado` | Só a partir de Recebida | Ajustar itens |
-| 3 | Administrador | Incluir ou remover serviço, peça ou insumo | OrdemServico | — | Só em Recebida ou Em diagnóstico. Item repetido soma quantidade (1 a 1000) e mantém o preço da primeira inclusão | Concluir diagnóstico |
-| 4 | Administrador | Concluir diagnóstico (gerar orçamento) | OrdemServico | `OrcamentoGerado` | Exige ao menos um item. Total automático, preços copiados. Passa a **Aguardando aprovação** | Política 5 |
+| 3 | Administrador | Incluir ou remover serviço, peça ou insumo | OrdemServico | — | Só em Recebida ou Em diagnóstico. O preço é copiado na inclusão. Item repetido soma quantidade (1 a 1000) e mantém o preço da primeira inclusão | Concluir diagnóstico |
+| 4 | Administrador | Concluir diagnóstico (gerar orçamento) | OrdemServico | `OrcamentoGerado` | Exige ao menos um item. Total automático sobre os preços fixados na inclusão de cada item. Passa a **Aguardando aprovação** | Política 5 |
 | 5 | Sistema | Disponibilizar orçamento | — | — | Quando `OrcamentoGerado`, notificar o cliente (🌐 notificador, `NotificarOrcamentoGerado`; no MVP, registro em log). Falha na notificação não desfaz o orçamento. O orçamento fica na API de acompanhamento | Cliente decide |
 
 ```mermaid
@@ -72,7 +72,8 @@ flowchart LR
 |---|---|
 | O que acontece quando o orçamento é rejeitado? | Não há sétimo status. A OS volta para Em diagnóstico; se o cliente desistir, é encerrada sem execução |
 | Quando o estoque é baixado? | Na aprovação, na mesma transação. Sem saldo, a aprovação falha inteira |
-| Quando o orçamento é gerado? | Ao concluir o diagnóstico, com preços copiados |
+| Quando o orçamento é gerado? | Ao concluir o diagnóstico |
+| Quando o preço é fixado? | Quando o item é incluído na OS. Remover e incluir de novo aplica o preço atual |
 | Quando os itens podem mudar? | Em Recebida ou Em diagnóstico |
 | Como o cliente se identifica? | Código aleatório de 128 bits para consultar; código e CPF/CNPJ para decidir |
 | Como medir o tempo médio? | Da aprovação à finalização, só em OS executadas; é medido por OS, não por serviço |

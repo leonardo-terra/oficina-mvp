@@ -20,8 +20,11 @@ internal sealed class TratadorDeExcecoes(IProblemDetailsService problemas, ILogg
             ConflitoException or RegraDeNegocioException => (StatusCodes.Status409Conflict, erro.Message),
             DbUpdateConcurrencyException => (StatusCodes.Status409Conflict,
                 "O registro foi alterado por outra operação. Tente novamente."),
-            _ when ConflitoDeBanco(erro) => (StatusCodes.Status409Conflict,
-                "A operação conflita com dados existentes."),
+            _ when ErroDeBanco(erro, "23505", "23503", "23001", "23514", "40001", "40P01") =>
+                (StatusCodes.Status409Conflict, "A operação conflita com dados existentes."),
+            // Rede de segurança: texto que o PostgreSQL não consegue armazenar.
+            _ when ErroDeBanco(erro, "22021", "22P05") =>
+                (StatusCodes.Status400BadRequest, "O texto contém caracteres inválidos."),
             _ => (StatusCodes.Status500InternalServerError, "Erro interno."),
         };
 
@@ -36,12 +39,12 @@ internal sealed class TratadorDeExcecoes(IProblemDetailsService problemas, ILogg
         });
     }
 
-    // Unicidade, chave estrangeira, restrição, check, serialização e deadlock.
-    private static bool ConflitoDeBanco(Exception erro)
+    // Os códigos de conflito são: unicidade, chave estrangeira, restrição, check, serialização e deadlock.
+    private static bool ErroDeBanco(Exception erro, params string[] codigos)
     {
         for (Exception? atual = erro; atual is not null; atual = atual.InnerException)
         {
-            if (atual is PostgresException { SqlState: "23505" or "23503" or "23001" or "23514" or "40001" or "40P01" })
+            if (atual is PostgresException postgres && codigos.Contains(postgres.SqlState))
                 return true;
         }
 

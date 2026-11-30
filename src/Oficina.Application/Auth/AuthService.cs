@@ -26,7 +26,13 @@ public sealed class AuthService(IUsuarioRepository usuarios, IVerificadorSenha s
 {
     public async Task<TokenGerado?> LoginAsync(string? email, string? senha, CancellationToken ct)
     {
-        var usuario = await usuarios.ObterPorEmailAsync((email ?? "").Trim().ToLowerInvariant(), ct);
+        var normalizado = (email ?? "").Trim().ToLowerInvariant();
+
+        // O PostgreSQL rejeita o caractere nulo; um e-mail assim não existe. A senha é conferida do mesmo
+        // jeito, para a resposta levar o mesmo tempo.
+        var usuario = normalizado.Any(char.IsControl)
+            ? null
+            : await usuarios.ObterPorEmailAsync(normalizado, ct);
         return senhas.Confere(usuario?.SenhaHash, senha ?? "") && usuario is not null
             ? tokens.Gerar(usuario)
             : null;
