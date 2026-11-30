@@ -122,6 +122,22 @@ public class AutenticacaoTests(OficinaApiFactory api)
         Assert.True(definicao.TryGetProperty("example", out _), $"sem exemplo: {esquema}.{propriedade}");
     }
 
+    [Theory]
+    [InlineData("/api/clientes", true)]
+    [InlineData("/api/acompanhamento/00000000000000000000000000000000", false)]
+    [InlineData("/health", false)]
+    public async Task Respostas_trazem_cabecalhos_de_seguranca(string rota, bool autenticar)
+    {
+        var http = autenticar ? await api.CriarClienteAdminAsync() : api.CreateClient();
+
+        var resposta = await http.GetAsync(rota);
+
+        Assert.Equal("nosniff", resposta.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal("same-origin", resposta.Headers.GetValues("Cross-Origin-Resource-Policy").Single());
+        if (rota.StartsWith("/api/"))
+            Assert.True(resposta.Headers.CacheControl?.NoStore, "dados da API não devem ficar em cache");
+    }
+
     [Fact]
     public async Task Health_e_anonimo() =>
         Assert.Equal(HttpStatusCode.OK, (await api.CreateClient().GetAsync("/health")).StatusCode);

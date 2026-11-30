@@ -101,6 +101,26 @@ public class ConsultasTests(OficinaApiFactory api)
         Assert.Equal(3, detalhe.GetProperty("historico").GetArrayLength());
     }
 
+    [Fact]
+    public async Task Detalhe_registra_quando_e_por_que_o_orcamento_foi_rejeitado()
+    {
+        var http = await api.CriarClienteAdminAsync();
+        var os = await http.AbrirOsAguardandoAsync([Item(await http.NovoServicoAsync())]);
+        await (await api.CreateClient().PostAsJsonAsync(
+                $"/api/acompanhamento/{os.Codigo}/orcamento/rejeicao",
+                new { documento = os.Documento, motivo = "Muito caro" }))
+            .EsperarAsync(HttpStatusCode.OK);
+
+        var detalhe = await (await http.GetAsync($"/api/ordens-servico/{os.Id}")).JsonAsync();
+
+        var orcamento = detalhe.GetProperty("orcamentos")[0];
+        Assert.Equal("Rejeitado", orcamento.GetProperty("situacao").GetString());
+        Assert.Equal("Muito caro", orcamento.GetProperty("motivoRejeicao").GetString());
+        Assert.True(
+            orcamento.GetProperty("decididoEm").GetDateTimeOffset()
+                >= orcamento.GetProperty("geradoEm").GetDateTimeOffset());
+    }
+
     [Theory]
     [InlineData("/api/ordens-servico?status=Cancelada", HttpStatusCode.BadRequest)]
     [InlineData("/api/ordens-servico?status=99", HttpStatusCode.BadRequest)]

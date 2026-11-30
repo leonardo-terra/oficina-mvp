@@ -36,14 +36,23 @@ public sealed record OsItensDto(
 }
 
 public sealed record OrcamentoDto(
-    int Numero, SituacaoOrcamento Situacao, decimal Total, IReadOnlyList<LinhaOrcamentoDto> Linhas)
+    int Numero,
+    SituacaoOrcamento Situacao,
+    decimal Total,
+    IReadOnlyList<LinhaOrcamentoDto> Linhas,
+    DateTimeOffset GeradoEm,
+    DateTimeOffset? DecididoEm,
+    string? MotivoRejeicao)
 {
     public static OrcamentoDto De(Orcamento o) => new(
         o.Numero,
         o.Situacao,
         o.Total.Valor,
         [.. o.Linhas.Select(l => new LinhaOrcamentoDto(
-            l.Tipo, l.Descricao, l.Quantidade, l.PrecoUnitario.Valor, l.Subtotal.Valor))]);
+            l.Tipo, l.Descricao, l.Quantidade, l.PrecoUnitario.Valor, l.Subtotal.Valor))],
+        o.GeradoEm,
+        o.DecididoEm,
+        o.MotivoRejeicao);
 }
 
 public sealed record LinhaOrcamentoDto(
