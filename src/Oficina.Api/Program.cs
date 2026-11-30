@@ -9,6 +9,7 @@ using Microsoft.OpenApi;
 using Oficina.Api;
 using Oficina.Api.Erros;
 using Oficina.Application.Auth;
+using Oficina.Application.Cadastro;
 using Oficina.Infrastructure;
 using Oficina.Infrastructure.Persistencia;
 using Oficina.Infrastructure.Seguranca;
@@ -18,6 +19,8 @@ var config = builder.Configuration;
 
 builder.Services.AdicionarInfraestrutura(config);
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<ClienteService>();
+builder.Services.AddScoped<VeiculoService>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
