@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Oficina.Application.Auth;
+using Oficina.Application.Cadastro;
 using Oficina.Application.Comum;
 using Oficina.Infrastructure.Persistencia;
 using Oficina.Infrastructure.Persistencia.Repositorios;
@@ -28,6 +29,8 @@ public static class DependencyInjection
         servicos.AddScoped<IDespachanteEventos, DespachanteEventos>();
         servicos.AddScoped<SeedAdministrador>();
         servicos.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        servicos.AddScoped<IClienteRepository, ClienteRepository>();
+        servicos.AddScoped<IVeiculoRepository, VeiculoRepository>();
         return servicos;
     }
 }
