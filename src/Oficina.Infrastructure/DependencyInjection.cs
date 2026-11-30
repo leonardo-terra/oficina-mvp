@@ -39,6 +39,7 @@ public static class DependencyInjection
         servicos.AddScoped<IServicoCatalogoRepository, ServicoCatalogoRepository>();
         servicos.AddScoped<IItemEstoqueRepository, ItemEstoqueRepository>();
         servicos.AddScoped<IOrdemServicoRepository, OrdemServicoRepository>();
+        servicos.AddScoped<IConsultaOrdemServico, ConsultaOrdemServico>();
         servicos.AddSingleton<INotificadorCliente, NotificadorLog>();
         servicos.AddScoped<IManipuladorEvento<OrcamentoGerado>, NotificarOrcamentoGerado>();
         return servicos;
