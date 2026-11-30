@@ -1,0 +1,38 @@
+name: oficina
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: oficina
+      POSTGRES_USER: oficina
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oficina -d oficina"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # O banco não é publicado no host: só a API o acessa.
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Oficina: Host=db;Database=oficina;Username=oficina;Password=${POSTGRES_PASSWORD}
+      Jwt__Chave: ${JWT_CHAVE:?defina JWT_CHAVE no arquivo .env}
+      Jwt__Emissor: oficina
+      Jwt__Audiencia: oficina
+      Jwt__ExpiracaoMinutos: "60"
+      Admin__Email: ${ADMIN_EMAIL:?defina ADMIN_EMAIL no arquivo .env}
+      Admin__Senha: ${ADMIN_SENHA:?defina ADMIN_SENHA no arquivo .env}
+      Database__MigrateOnStartup: "true"
+    ports:
+      # Somente na máquina local.
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  dados:

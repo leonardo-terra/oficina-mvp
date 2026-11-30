@@ -83,7 +83,43 @@ public class AutenticacaoTests(OficinaApiFactory api)
         var doc = await resposta.Content.ReadFromJsonAsync<JsonElement>();
         var esquema = doc.GetProperty("components").GetProperty("securitySchemes").GetProperty("Bearer");
         Assert.Equal("bearer", esquema.GetProperty("scheme").GetString());
-        Assert.True(doc.GetProperty("security")[0].TryGetProperty("Bearer", out _));
+    }
+
+    [Fact]
+    public async Task Swagger_documenta_cada_operacao_e_so_exige_token_das_administrativas()
+    {
+        var doc = await api.CreateClient().GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
+        var operacoes = doc.GetProperty("paths").EnumerateObject()
+            .Where(rota => rota.Name != "/api/sonda")
+            .SelectMany(rota => rota.Value.EnumerateObject()
+                .Select(op => (Rota: rota.Name, Metodo: op.Name, Corpo: op.Value)))
+            .ToList();
+
+        Assert.All(operacoes, o => Assert.True(
+            o.Corpo.TryGetProperty("summary", out var resumo) && resumo.GetString()!.Length > 0,
+            $"sem resumo: {o.Metodo} {o.Rota}"));
+        Assert.All(operacoes, o =>
+        {
+            var anonima = o.Rota.StartsWith("/api/acompanhamento") || o.Rota == "/api/auth/login";
+            var exigeToken = o.Corpo.TryGetProperty("security", out var seguranca)
+                && seguranca.EnumerateArray().Any(r => r.TryGetProperty("Bearer", out _));
+            Assert.True(exigeToken != anonima, $"segurança incorreta: {o.Metodo} {o.Rota}");
+        });
+    }
+
+    [Theory]
+    [InlineData("AbrirOsRequest", "documentoCliente")]
+    [InlineData("VeiculoOsDto", "placa")]
+    [InlineData("ClienteRequest", "documento")]
+    [InlineData("ItemEstoqueRequest", "codigo")]
+    public async Task Swagger_traz_exemplos_nos_corpos_principais(string esquema, string propriedade)
+    {
+        var doc = await api.CreateClient().GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
+
+        var definicao = doc.GetProperty("components").GetProperty("schemas").GetProperty(esquema)
+            .GetProperty("properties").GetProperty(propriedade);
+
+        Assert.True(definicao.TryGetProperty("example", out _), $"sem exemplo: {esquema}.{propriedade}");
     }
 
     [Fact]

@@ -2,6 +2,10 @@ using Oficina.Domain.Atendimento;
 
 namespace Oficina.Application.Atendimento;
 
+/// <param name="DocumentoCliente" example="529.982.247-25">CPF ou CNPJ de um cliente já cadastrado.</param>
+/// <param name="Veiculo">Veículo do atendimento.</param>
+/// <param name="Servicos">Serviços solicitados (opcional).</param>
+/// <param name="Pecas">Peças e insumos necessários (opcional).</param>
 public sealed record AbrirOsRequest(
     string? DocumentoCliente,
     VeiculoOsDto? Veiculo,
@@ -9,6 +13,10 @@ public sealed record AbrirOsRequest(
     IReadOnlyList<ItemSolicitadoDto>? Pecas);
 
 /// <summary>Marca, modelo e ano só são exigidos quando a placa ainda não está cadastrada.</summary>
+/// <param name="Placa" example="ABC1D23">Padrão antigo ou Mercosul.</param>
+/// <param name="Marca" example="Fiat">Marca.</param>
+/// <param name="Modelo" example="Uno">Modelo.</param>
+/// <param name="Ano" example="2020">Ano de fabricação.</param>
 public sealed record VeiculoOsDto(string? Placa, string? Marca, string? Modelo, int? Ano);
 
 public sealed record ItemSolicitadoDto(Guid Id, int Quantidade);

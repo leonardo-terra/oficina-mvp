@@ -4,6 +4,11 @@ using Oficina.Domain.Estoque;
 
 namespace Oficina.Application.Estoque;
 
+/// <param name="Codigo" example="FLT-001">Código único do item.</param>
+/// <param name="Nome" example="Filtro de óleo">Nome.</param>
+/// <param name="Tipo">Peca ou Insumo.</param>
+/// <param name="Preco" example="35.50">Preço unitário.</param>
+/// <param name="SaldoInicial" example="10">Saldo inicial (opcional).</param>
 public sealed record ItemEstoqueRequest(
     string? Codigo, string? Nome, TipoItem? Tipo, decimal? Preco, int? SaldoInicial);
 

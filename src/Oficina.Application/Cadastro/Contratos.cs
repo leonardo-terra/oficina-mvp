@@ -3,6 +3,10 @@ using Oficina.Domain.Cadastro;
 
 namespace Oficina.Application.Cadastro;
 
+/// <param name="Nome" example="Maria da Silva">Nome ou razão social.</param>
+/// <param name="Documento" example="529.982.247-25">CPF ou CNPJ, com ou sem máscara.</param>
+/// <param name="Email" example="maria@exemplo.com">E-mail.</param>
+/// <param name="Telefone" example="11999990000">Telefone.</param>
 public sealed record ClienteRequest(string? Nome, string? Documento, string? Email, string? Telefone);
 
 public sealed record AtualizarClienteRequest(string? Nome, string? Email, string? Telefone);

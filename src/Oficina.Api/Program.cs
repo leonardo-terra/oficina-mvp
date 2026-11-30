@@ -81,11 +81,9 @@ builder.Services.AddSwaggerGen(o =>
         BearerFormat = "JWT",
         Description = "Token obtido em POST /api/auth/login.",
     });
-    o.AddSecurityRequirement(documento => new OpenApiSecurityRequirement
-    {
-        [new OpenApiSecuritySchemeReference("Bearer", documento)] = [],
-    });
-    o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "Oficina.Api.xml"));
+    o.OperationFilter<FiltroSegurancaSwagger>();
+    foreach (var assembly in new[] { "Oficina.Api", "Oficina.Application" })
+        o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{assembly}.xml"));
 });
 
 var app = builder.Build();
