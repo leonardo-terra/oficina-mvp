@@ -12,9 +12,6 @@ public sealed record ClienteResumoDto(Guid Id, string Nome, string DocumentoMasc
 
 public sealed record HistoricoDto(StatusOrdemServico Status, DateTimeOffset OcorridoEm);
 
-public sealed record OrcamentoDetalheDto(
-    OrcamentoDto Orcamento, DateTimeOffset GeradoEm, DateTimeOffset? DecididoEm, string? MotivoRejeicao);
-
 public sealed record OrdemServicoDetalheDto(
     Guid Id,
     StatusOrdemServico Status,
