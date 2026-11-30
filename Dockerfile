@@ -14,7 +14,9 @@ RUN dotnet restore src/Oficina.Api/Oficina.Api.csproj
 COPY src/ src/
 RUN dotnet publish src/Oficina.Api/Oficina.Api.csproj -c Release --no-restore -o /app /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+# Imagem "chiseled": sem shell nem gerenciador de pacotes, com menos superfície de ataque.
+# A variante "extra" mantém ICU e fusos horários.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS final
 WORKDIR /app
 COPY --from=build /app ./
 ENV ASPNETCORE_HTTP_PORTS=8080

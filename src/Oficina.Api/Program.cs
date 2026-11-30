@@ -95,6 +95,21 @@ if (app.Configuration.GetValue("Database:MigrateOnStartup", false))
     await escopo.ServiceProvider.GetRequiredService<SeedAdministrador>().ExecutarAsync();
 }
 
+// OnStarting garante os cabeçalhos também nas respostas de erro.
+app.Use((contexto, proximo) =>
+{
+    contexto.Response.OnStarting(() =>
+    {
+        var cabecalhos = contexto.Response.Headers;
+        cabecalhos.XContentTypeOptions = "nosniff";
+        cabecalhos["Cross-Origin-Resource-Policy"] = "same-origin";
+        if (contexto.Request.Path.StartsWithSegments("/api"))
+            cabecalhos.CacheControl = "no-store";
+        return Task.CompletedTask;
+    });
+    return proximo(contexto);
+});
+
 app.UseExceptionHandler();
 
 if (app.Configuration.GetValue("Swagger:Habilitado", true))
