@@ -1,0 +1,121 @@
+# Fluxo completo de uma ordem de serviço, para a extensão REST Client do VS Code.
+# O e-mail e a senha vêm do arquivo .env: copie o seu para docs/api/.env (ignorado pelo git).
+# Execute os blocos de cima para baixo, em um banco recém-criado (documento, placa e códigos são únicos).
+
+@base = http://localhost:8080
+
+### 1. Login do administrador
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email": "{{$dotenv ADMIN_EMAIL}}", "senha": "{{$dotenv ADMIN_SENHA}}"}
+
+### 2. Cadastrar cliente (CPF fictício)
+# @name cliente
+POST {{base}}/api/clientes
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"nome": "Maria da Silva", "documento": "529.982.247-25", "email": "maria@exemplo.com", "telefone": "11999990000"}
+
+### 3. Cadastrar serviço
+# @name servico
+POST {{base}}/api/servicos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"nome": "Troca de óleo", "descricao": "Inclui mão de obra", "preco": 120.00}
+
+### 4. Cadastrar peça com saldo 5
+# @name peca
+POST {{base}}/api/itens-estoque
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"codigo": "FLT-001", "nome": "Filtro de óleo", "tipo": "Peca", "preco": 35.50, "saldoInicial": 5}
+
+### 5. Cadastrar insumo com saldo 20
+# @name insumo
+POST {{base}}/api/itens-estoque
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"codigo": "OLE-5W30", "nome": "Óleo 5W30 (litro)", "tipo": "Insumo", "preco": 48.00, "saldoInicial": 20}
+
+### 6. Abrir a ordem de serviço (cria o veículo)
+# @name os
+POST {{base}}/api/ordens-servico
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "documentoCliente": "529.982.247-25",
+  "veiculo": {"placa": "ABC1D23", "marca": "Fiat", "modelo": "Uno", "ano": 2020},
+  "servicos": [{"id": "{{servico.response.body.id}}", "quantidade": 1}]
+}
+
+### 7. Cliente acompanha (sem token): Recebida
+GET {{base}}/api/acompanhamento/{{os.response.body.codigoAcompanhamento}}
+
+### 8. Iniciar diagnóstico
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/diagnostico
+Authorization: Bearer {{login.response.body.token}}
+
+### 9. Incluir a peça
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/pecas
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"id": "{{peca.response.body.id}}", "quantidade": 1}
+
+### 10. Incluir o insumo
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/pecas
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"id": "{{insumo.response.body.id}}", "quantidade": 4}
+
+### 11. Gerar o orçamento (total 347.50): Aguardando aprovação
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/orcamento
+Authorization: Bearer {{login.response.body.token}}
+
+### 12. Cliente consulta o orçamento
+GET {{base}}/api/acompanhamento/{{os.response.body.codigoAcompanhamento}}
+
+### 13. Cliente aprova: Em execução (baixa o estoque)
+POST {{base}}/api/acompanhamento/{{os.response.body.codigoAcompanhamento}}/orcamento/aprovacao
+Content-Type: application/json
+
+{"documento": "529.982.247-25"}
+
+### 14. Conferir o saldo da peça (4)
+GET {{base}}/api/itens-estoque/{{peca.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 15. Movimentações da peça
+GET {{base}}/api/itens-estoque/{{peca.response.body.id}}/movimentacoes
+Authorization: Bearer {{login.response.body.token}}
+
+### 16. Finalizar o serviço: Finalizada
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/finalizacao
+Authorization: Bearer {{login.response.body.token}}
+
+### 17. Registrar a entrega: Entregue
+POST {{base}}/api/ordens-servico/{{os.response.body.id}}/entrega
+Authorization: Bearer {{login.response.body.token}}
+
+### 18. Detalhe administrativo
+GET {{base}}/api/ordens-servico/{{os.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 19. Listagem por status
+GET {{base}}/api/ordens-servico?status=Entregue
+Authorization: Bearer {{login.response.body.token}}
+
+### 20. Tempo médio de execução
+GET {{base}}/api/metricas/tempo-medio-execucao
+Authorization: Bearer {{login.response.body.token}}
+
+### 21. Sem token, a API administrativa responde 401
+GET {{base}}/api/clientes
