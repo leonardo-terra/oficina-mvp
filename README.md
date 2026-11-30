@@ -168,7 +168,7 @@ Dentro de cada camada, as pastas seguem os contextos: `Cadastro`, `Catalogo`, `E
 - [Diagramas: contextos, agregados e estados](docs/ddd/diagramas.md)
 - [Linguagem ubíqua e glossário](docs/ddd/linguagem-ubiqua.md)
 - [Rastreabilidade entre documentação e código](docs/ddd/rastreabilidade.md)
-- [Quadro no Miro](https://miro.com/app/board/uXjVEJT_SV8=/)
+- [Quadro no Miro](https://miro.com/app/board/uXjVEIQd2Oo=/)
 
 ## Vídeo da entrega
 
