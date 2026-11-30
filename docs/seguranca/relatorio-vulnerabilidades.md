@@ -1,7 +1,7 @@
 # Relatório de análise de vulnerabilidades
 
 - **Data:** 30/11/2026
-- **Commit analisado:** `ec553aa`
+- **Commit analisado:** `79ea416`
 - **Como reproduzir:** `docker compose up --build -d` e depois `scripts/seguranca.ps1`
 - **Evidências brutas:** pasta [`evidencias/`](evidencias/)
 
@@ -41,6 +41,20 @@ requisições, e a varredura criou registros pelas APIs administrativas.
 
 As rotas `/api` também passaram a responder com `Cache-Control: no-store`, porque trazem dados pessoais.
 O teste `Respostas_trazem_cabecalhos_de_seguranca` protege essas correções.
+
+## Falsos positivos do Gitleaks
+
+Depois que as evidências passaram a fazer parte do histórico, o Gitleaks apontou 63 ocorrências da regra
+`generic-api-key`, todas em `evidencias/zap-relatorio.md`: URLs do ambiente local (`http://api:8080/...`) lidas
+como chave. Cada linha apontada foi conferida e nenhuma contém segredo. A exceção está em `.gitleaks.toml` e só
+vale para linhas com esse endereço dentro desse arquivo. Um segredo falso colocado no mesmo arquivo continuou
+sendo detectado.
+
+## Correção vinda da revisão de código
+
+A revisão final encontrou um problema que os scanners não apontaram: um caractere nulo em campos de texto
+(inclusive no login, sem autenticação) causava erro 500. Esses valores agora são rejeitados antes de chegar ao
+banco, com testes de regressão.
 
 ## Riscos aceitos
 

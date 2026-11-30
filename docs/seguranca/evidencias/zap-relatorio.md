@@ -19,10 +19,9 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Medium | Exceeded High | http://api:8080 | Percentage of responses with status code 4xx | 96 % |
-| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 9    |
-| Info | Informational | http://api:8080 | Percentage of responses with status code 2xx | 3 % |
-| Info | Informational | http://api:8080 | Percentage of endpoints with content type application/json | 10 % |
+| Medium | Exceeded High | http://api:8080 | Percentage of responses with status code 4xx | 97 % |
+| Info | Informational | http://api:8080 | Percentage of responses with status code 2xx | 2 % |
+| Info | Informational | http://api:8080 | Percentage of endpoints with content type application/json | 9 % |
 | Info | Informational | http://api:8080 | Percentage of endpoints with content type application/problem+json | 9 % |
 | Info | Informational | http://api:8080 | Percentage of endpoints with content type text/html | 1 % |
 | Info | Informational | http://api:8080 | Percentage of endpoints with method DELETE | 9 % |
@@ -204,8 +203,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/1815606229514642750
-  * Node Name: `http://api:8080/1815606229514642750`
+* URL: http://api:8080/1597534607593804778
+  * Node Name: `http://api:8080/1597534607593804778`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -225,8 +224,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/6024416261048853604
-  * Node Name: `http://api:8080/api/6024416261048853604`
+* URL: http://api:8080/api/167025074163565061
+  * Node Name: `http://api:8080/api/167025074163565061`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -246,8 +245,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/acompanhamento/2497895463202122505
-  * Node Name: `http://api:8080/api/acompanhamento/2497895463202122505`
+* URL: http://api:8080/api/acompanhamento/5504345020948099808
+  * Node Name: `http://api:8080/api/acompanhamento/5504345020948099808`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -267,8 +266,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `429`
   * Other Info: ``
-* URL: http://api:8080/api/acompanhamento/codigo/7177211729176829571
-  * Node Name: `http://api:8080/api/acompanhamento/codigo/7177211729176829571`
+* URL: http://api:8080/api/acompanhamento/codigo/8823024462387119631
+  * Node Name: `http://api:8080/api/acompanhamento/codigo/8823024462387119631`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -288,8 +287,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/acompanhamento/codigo/orcamento/2158150651758465006
-  * Node Name: `http://api:8080/api/acompanhamento/codigo/orcamento/2158150651758465006`
+* URL: http://api:8080/api/acompanhamento/codigo/orcamento/639754076872568328
+  * Node Name: `http://api:8080/api/acompanhamento/codigo/orcamento/639754076872568328`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -316,8 +315,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/auth/5409949244585348359
-  * Node Name: `http://api:8080/api/auth/5409949244585348359`
+* URL: http://api:8080/api/auth/8895020913175266476
+  * Node Name: `http://api:8080/api/auth/8895020913175266476`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -330,8 +329,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://api:8080/api/clientes/8454986659373305850
-  * Node Name: `http://api:8080/api/clientes/8454986659373305850`
+* URL: http://api:8080/api/clientes/1325470493241341544
+  * Node Name: `http://api:8080/api/clientes/1325470493241341544`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -358,8 +357,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://api:8080/api/itens-estoque/2925059964036427109
-  * Node Name: `http://api:8080/api/itens-estoque/2925059964036427109`
+* URL: http://api:8080/api/itens-estoque/5106783503116741306
+  * Node Name: `http://api:8080/api/itens-estoque/5106783503116741306`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -379,8 +378,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/itens-estoque/id/2199210260290226548
-  * Node Name: `http://api:8080/api/itens-estoque/id/2199210260290226548`
+* URL: http://api:8080/api/itens-estoque/id/2429330370913486933
+  * Node Name: `http://api:8080/api/itens-estoque/id/2429330370913486933`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -414,8 +413,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/metricas/1354756172025580703
-  * Node Name: `http://api:8080/api/metricas/1354756172025580703`
+* URL: http://api:8080/api/metricas/9182984560343608201
+  * Node Name: `http://api:8080/api/metricas/9182984560343608201`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -435,8 +434,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://api:8080/api/ordens-servico/7233892354501649165
-  * Node Name: `http://api:8080/api/ordens-servico/7233892354501649165`
+* URL: http://api:8080/api/ordens-servico/7065709007193919212
+  * Node Name: `http://api:8080/api/ordens-servico/7065709007193919212`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -456,8 +455,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/api/ordens-servico/id/1256180620862447848
-  * Node Name: `http://api:8080/api/ordens-servico/id/1256180620862447848`
+* URL: http://api:8080/api/ordens-servico/id/622364656601171366
+  * Node Name: `http://api:8080/api/ordens-servico/id/622364656601171366`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -477,8 +476,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `405`
   * Other Info: ``
-* URL: http://api:8080/api/ordens-servico/id/pecas/9170967517161549653
-  * Node Name: `http://api:8080/api/ordens-servico/id/pecas/9170967517161549653`
+* URL: http://api:8080/api/ordens-servico/id/pecas/6311169427895535474
+  * Node Name: `http://api:8080/api/ordens-servico/id/pecas/6311169427895535474`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -498,8 +497,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `405`
   * Other Info: ``
-* URL: http://api:8080/api/ordens-servico/id/servicos/4137852706742247305
-  * Node Name: `http://api:8080/api/ordens-servico/id/servicos/4137852706742247305`
+* URL: http://api:8080/api/ordens-servico/id/servicos/3661106214087699038
+  * Node Name: `http://api:8080/api/ordens-servico/id/servicos/3661106214087699038`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -512,8 +511,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://api:8080/api/servicos/1941255201382687790
-  * Node Name: `http://api:8080/api/servicos/1941255201382687790`
+* URL: http://api:8080/api/servicos/3605258434696459905
+  * Node Name: `http://api:8080/api/servicos/3605258434696459905`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -540,8 +539,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://api:8080/api/veiculos/5080481621393882452
-  * Node Name: `http://api:8080/api/veiculos/5080481621393882452`
+* URL: http://api:8080/api/veiculos/4546403032498255810
+  * Node Name: `http://api:8080/api/veiculos/4546403032498255810`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -561,8 +560,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/swagger/3030652570661457896
-  * Node Name: `http://api:8080/swagger/3030652570661457896`
+* URL: http://api:8080/swagger/6719546272869418276
+  * Node Name: `http://api:8080/swagger/6719546272869418276`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -582,8 +581,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://api:8080/swagger/v1/4611244310618878354
-  * Node Name: `http://api:8080/swagger/v1/4611244310618878354`
+* URL: http://api:8080/swagger/v1/5280444309561104489
+  * Node Name: `http://api:8080/swagger/v1/5280444309561104489`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1017,22 +1016,22 @@ Instances: 126
 
 The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.
 
-* URL: http://api:8080/api/clientes/id
-  * Node Name: `http://api:8080/api/clientes/id`
-  * Method: `DELETE`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `DELETE `
-  * Other Info: ``
-* URL: http://api:8080/api/itens-estoque%3Fpagina=1&tamanho=20
-  * Node Name: `http://api:8080/api/itens-estoque (pagina,tamanho)`
+* URL: http://api:8080/api/acompanhamento/codigo
+  * Node Name: `http://api:8080/api/acompanhamento/codigo`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `no-store`
   * Other Info: ``
-* URL: http://api:8080/api/ordens-servico%3Fstatus=status&pagina=1&tamanho=20
-  * Node Name: `http://api:8080/api/ordens-servico (pagina,status,tamanho)`
+* URL: http://api:8080/api/clientes/id
+  * Node Name: `http://api:8080/api/clientes/id`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `no-store`
+  * Other Info: ``
+* URL: http://api:8080/api/itens-estoque/id/movimentacoes%3Fpagina=1&tamanho=20
+  * Node Name: `http://api:8080/api/itens-estoque/id/movimentacoes (pagina,tamanho)`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -1045,8 +1044,8 @@ The response contents are not storable by caching components such as proxy serve
   * Attack: ``
   * Evidence: `no-store`
   * Other Info: ``
-* URL: http://api:8080/api/auth/login
-  * Node Name: `http://api:8080/api/auth/login ()({email,senha})`
+* URL: http://api:8080/api/acompanhamento/codigo/orcamento/aprovacao
+  * Node Name: `http://api:8080/api/acompanhamento/codigo/orcamento/aprovacao ()({documento})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
