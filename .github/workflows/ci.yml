@@ -19,4 +19,25 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet restore
       - run: dotnet build -c Release --no-restore
-      - run: dotnet test -c Release --no-build
+      - name: Testes unitários com cobertura mínima de 80% nos domínios críticos
+        run: >
+          dotnet test tests/Oficina.UnitTests -c Release --no-build
+          -p:CollectCoverage=true
+          "-p:Include=[Oficina.Domain]*%2c[Oficina.Application]*"
+          "-p:ExcludeByFile=**/*.g.cs"
+          -p:Threshold=80 -p:ThresholdType=line -p:ThresholdStat=minimum
+          -p:CoverletOutputFormat=cobertura
+          -p:CoverletOutput=${{ github.workspace }}/TestResults/cobertura/unit.cobertura.xml
+      - name: Testes de integração
+        run: dotnet test tests/Oficina.IntegrationTests -c Release --no-build
+      - name: Dependências vulneráveis
+        run: |
+          dotnet list package --vulnerable --include-transitive | tee vulneraveis.txt
+          ! grep -qE "(Critical|High)" vulneraveis.txt
+      - name: Relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: TestResults/cobertura/
+          if-no-files-found: ignore
