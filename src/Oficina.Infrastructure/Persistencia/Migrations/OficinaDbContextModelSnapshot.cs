@@ -137,6 +137,86 @@ namespace Oficina.Infrastructure.Persistencia.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Oficina.Domain.Estoque.ItemEstoque", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<decimal>("Preco")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<int>("Saldo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("ItensEstoque", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ItensEstoque_Saldo", "\"Saldo\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Estoque.MovimentacaoEstoque", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ItemEstoqueId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("OcorridaEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("OrdemServicoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaldoResultante")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemEstoqueId", "OcorridaEm");
+
+                    b.ToTable("MovimentacoesEstoque", (string)null);
+                });
+
             modelBuilder.Entity("Oficina.Domain.Cadastro.Veiculo", b =>
                 {
                     b.HasOne("Oficina.Domain.Cadastro.Cliente", null)
@@ -144,6 +224,20 @@ namespace Oficina.Infrastructure.Persistencia.Migrations
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Estoque.MovimentacaoEstoque", b =>
+                {
+                    b.HasOne("Oficina.Domain.Estoque.ItemEstoque", null)
+                        .WithMany("Movimentacoes")
+                        .HasForeignKey("ItemEstoqueId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Estoque.ItemEstoque", b =>
+                {
+                    b.Navigation("Movimentacoes");
                 });
 #pragma warning restore 612, 618
         }
