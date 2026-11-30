@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Oficina.Api;
 using Oficina.Api.Erros;
+using Oficina.Application.Atendimento;
 using Oficina.Application.Auth;
 using Oficina.Application.Cadastro;
 using Oficina.Application.Catalogo;
@@ -25,6 +26,7 @@ builder.Services.AddScoped<ClienteService>();
 builder.Services.AddScoped<VeiculoService>();
 builder.Services.AddScoped<ServicoCatalogoService>();
 builder.Services.AddScoped<EstoqueService>();
+builder.Services.AddScoped<OrdemServicoService>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
