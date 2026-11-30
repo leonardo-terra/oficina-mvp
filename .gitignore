@@ -484,3 +484,6 @@ $RECYCLE.BIN/
 # Segredos e saídas locais
 .env
 TestResults/
+
+# Área de trabalho local das ferramentas
+.superpowers/
