@@ -27,6 +27,20 @@ public sealed record OsItensDto(
         [.. os.Pecas.Select(l => new LinhaDto(l.ItemEstoqueId, l.Descricao, l.Quantidade, l.PrecoUnitario.Valor))]);
 }
 
+public sealed record OrcamentoDto(
+    int Numero, SituacaoOrcamento Situacao, decimal Total, IReadOnlyList<LinhaOrcamentoDto> Linhas)
+{
+    public static OrcamentoDto De(Orcamento o) => new(
+        o.Numero,
+        o.Situacao,
+        o.Total.Valor,
+        [.. o.Linhas.Select(l => new LinhaOrcamentoDto(
+            l.Tipo, l.Descricao, l.Quantidade, l.PrecoUnitario.Valor, l.Subtotal.Valor))]);
+}
+
+public sealed record LinhaOrcamentoDto(
+    TipoLinha Tipo, string Descricao, int Quantidade, decimal PrecoUnitario, decimal Subtotal);
+
 public interface IOrdemServicoRepository
 {
     /// <summary>Carrega o agregado inteiro.</summary>

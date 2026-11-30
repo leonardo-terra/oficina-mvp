@@ -97,6 +97,24 @@ public sealed class OrdemServicoService(
             },
             ct);
 
+    /// <summary>Conclui o diagnóstico: calcula o orçamento e o deixa disponível ao cliente.</summary>
+    public async Task<OrcamentoDto> GerarOrcamentoAsync(Guid id, CancellationToken ct)
+    {
+        var os = await CarregarAsync(id, ct);
+        var orcamento = os.GerarOrcamento(Agora);
+        await uow.SalvarAsync(ct);
+        return OrcamentoDto.De(orcamento);
+    }
+
+    public Task<OsItensDto> EncerrarSemExecucaoAsync(Guid id, CancellationToken ct) =>
+        AlterarAsync(id, os => os.EncerrarSemExecucao(Agora), ct);
+
+    public Task<OsItensDto> FinalizarAsync(Guid id, CancellationToken ct) =>
+        AlterarAsync(id, os => os.Finalizar(Agora), ct);
+
+    public Task<OsItensDto> RegistrarEntregaAsync(Guid id, CancellationToken ct) =>
+        AlterarAsync(id, os => os.RegistrarEntrega(Agora), ct);
+
     private static IReadOnlyList<ItemSolicitadoDto> Linhas(IReadOnlyList<ItemSolicitadoDto>? linhas)
     {
         if (linhas is null)

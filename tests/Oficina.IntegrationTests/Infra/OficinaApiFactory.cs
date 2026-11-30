@@ -27,9 +27,12 @@ public class OficinaApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         await _banco.DisposeAsync();
     }
 
-    public async Task<HttpClient> CriarClienteAdminAsync()
+    public Task<HttpClient> CriarClienteAdminAsync() => CriarClienteAdminAsync(this);
+
+    /// <summary>Autentica no host informado; cada host tem a própria chave JWT.</summary>
+    public async Task<HttpClient> CriarClienteAdminAsync(WebApplicationFactory<Program> host)
     {
-        var http = CreateClient();
+        var http = host.CreateClient();
         var resposta = await http.PostAsJsonAsync("/api/auth/login", new { email = AdminEmail, senha = AdminSenha });
         resposta.EnsureSuccessStatusCode();
         var token = (await resposta.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("token").GetString();
