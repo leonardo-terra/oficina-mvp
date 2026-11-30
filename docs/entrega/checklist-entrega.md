@@ -21,7 +21,7 @@
 | Branch, tag e hash da entrega | ⏳ | tag `v1.0.0-fase1` |
 | Código igual ao do vídeo e da documentação | ⏳ | gravar a partir da tag |
 | Sem credenciais, senhas ou tokens | ✅ | `docs/seguranca/evidencias/gitleaks.json` (repetir na versão final) |
-| README completo e instruções de execução | ✅ (faltam os links do Miro e do vídeo) | `README.md`, testado em clone limpo |
+| README completo e instruções de execução | ✅ (falta o link do vídeo) | `README.md`, testado em clone limpo |
 | Testes com cobertura mínima de 80% | ✅ | `docs/qualidade/cobertura.md`, CI |
 | Documentação da API | ✅ | `/swagger`, `docs/api/openapi.json` |
 | Relatório de vulnerabilidades | ✅ | `docs/seguranca/relatorio-vulnerabilidades.md` |
@@ -42,7 +42,7 @@
 | Linguagem ubíqua e glossário | ✅ | `docs/ddd/linguagem-ubiqua.md` |
 | Relação com o código | ✅ | `docs/ddd/rastreabilidade.md` |
 | Diagramas pedidos nas aulas de DDD | ⏳ conferir com o material da disciplina | — |
-| Quadro no Miro com acesso sem pedir permissão | ⏳ | — |
+| Quadro no Miro com acesso sem pedir permissão | ⏳ link no README, mas em 30/11/2026 o quadro estava privado | https://miro.com/app/board/uXjVEJT_SV8=/ |
 | `docs/ddd/event-storming.pdf` e `docs/ddd/diagramas.pdf` exportados | ⏳ | — |
 
 ## 5. Funcionalidades
