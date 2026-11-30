@@ -17,7 +17,7 @@ Os nomes da coluna "No código" são usados sem acentos em classes, métodos e t
 | Movimentação | Registro de entrada, saída ou ajuste do saldo | Estoque | `MovimentacaoEstoque` |
 | Ordem de Serviço (OS) | Registro do atendimento de um veículo, do recebimento à entrega | Atendimento | `OrdemServico` |
 | Diagnóstico | Etapa em que a oficina avalia o veículo e define serviços, peças e insumos | Atendimento | `IniciarDiagnostico` |
-| Orçamento | Fotografia dos itens e preços enviada ao cliente; não muda depois de gerada | Atendimento | `Orcamento` |
+| Orçamento | Fotografia dos itens enviada ao cliente, com os preços fixados na inclusão de cada item; não muda depois de gerada | Atendimento | `Orcamento` |
 | Aprovação | Aceite do orçamento pelo cliente; inicia a execução e baixa o estoque | Atendimento | `AprovarOrcamento` |
 | Rejeição | Recusa do orçamento; a OS volta para diagnóstico | Atendimento | `RejeitarOrcamento` |
 | Execução | Período entre a aprovação e a finalização | Atendimento | `InicioExecucaoEm`, `FinalizadaEm` |

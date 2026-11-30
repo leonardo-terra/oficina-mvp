@@ -21,6 +21,6 @@ public sealed partial record Email
         return new Email(valor);
     }
 
-    [GeneratedRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+\z")]
+    [GeneratedRegex(@"^[^@\s\p{C}]+@[^@\s\p{C}]+\.[^@\s\p{C}]+\z")]
     private static partial Regex Formato();
 }

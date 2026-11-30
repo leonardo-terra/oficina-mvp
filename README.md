@@ -181,7 +181,9 @@ O enunciado não define estes pontos:
 1. **Rejeição:** não há sétimo status. A OS volta para *Em diagnóstico*. Se o cliente desistir, a oficina usa
    *encerrar sem execução* e depois registra a entrega.
 2. **Estoque:** a baixa ocorre na aprovação, na mesma transação. Sem saldo, a aprovação inteira falha.
-3. **Orçamento:** é gerado ao concluir o diagnóstico, com os preços copiados.
+3. **Preço e orçamento:** o preço de cada item é fixado quando ele é incluído na OS. O orçamento é gerado ao
+   concluir o diagnóstico, com esses preços, e não muda se o catálogo mudar. Para aplicar um preço novo antes de
+   gerar o orçamento, remova o item e inclua-o de novo.
 4. **Itens:** só mudam em *Recebida* ou *Em diagnóstico*.
 5. **Acesso do cliente:** código aleatório de 128 bits para consultar; CPF/CNPJ também para decidir.
 6. **Tempo médio:** da aprovação à finalização, apenas nas OS executadas.

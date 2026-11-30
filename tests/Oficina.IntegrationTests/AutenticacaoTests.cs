@@ -42,6 +42,7 @@ public class AutenticacaoTests(OficinaApiFactory api)
     [InlineData("{}")]
     [InlineData("{\"email\":null,\"senha\":null}")]
     [InlineData("isto não é json")]
+    [InlineData("{\"email\":\"a\\u0000@b.com\",\"senha\":\"qualquer-senha\"}")]
     public async Task Login_sem_dados_validos_nunca_retorna_500(string json)
     {
         var resposta = await api.CreateClient()

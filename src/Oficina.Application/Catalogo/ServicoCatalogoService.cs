@@ -48,7 +48,8 @@ public sealed class ServicoCatalogoService(IServicoCatalogoRepository servicos, 
     {
         var servico = await CarregarAsync(id, ct);
         var preco = Preco(pedido.Preco);
-        await GarantirNomeLivreAsync((pedido.Nome ?? "").Trim(), id, ct);
+        // Valida antes de consultar: o texto bruto não pode chegar ao banco.
+        await GarantirNomeLivreAsync(Texto.Obrigatorio(pedido.Nome, "Nome", 100), id, ct);
 
         servico.Atualizar(pedido.Nome!, pedido.Descricao!, preco);
         await uow.SalvarAsync(ct);

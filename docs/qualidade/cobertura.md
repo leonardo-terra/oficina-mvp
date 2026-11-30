@@ -1,6 +1,6 @@
 # Cobertura de testes
 
-Gerado por `scripts/cobertura.ps1` sobre o commit `ec553aa`.
+Gerado por `scripts/cobertura.ps1` sobre o commit `4dfcb42`.
 
 Os **domínios críticos** são `Oficina.Domain` e `Oficina.Application`. O build falha se qualquer um
 deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
@@ -12,19 +12,19 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |||
 |:---|:---|
-| Generated on: | 30/11/2026 - 12:29:37 |
-| Coverage date: | 30/11/2026 - 12:28:43 |
+| Generated on: | 30/11/2026 - 12:54:22 |
+| Coverage date: | 30/11/2026 - 12:53:36 |
 | Parser: | Cobertura |
 | Assemblies: | 2 |
 | Classes: | 82 |
 | Files: | 34 |
-| **Line coverage:** | 94.9% (860 of 906) |
-| Covered lines: | 860 |
-| Uncovered lines: | 46 |
-| Coverable lines: | 906 |
-| Total lines: | 1813 |
-| **Branch coverage:** | 95.5% (213 of 223) |
-| Covered branches: | 213 |
+| **Line coverage:** | 95% (864 of 909) |
+| Covered lines: | 864 |
+| Uncovered lines: | 45 |
+| Coverable lines: | 909 |
+| Total lines: | 1823 |
+| **Branch coverage:** | 96.4% (215 of 223) |
+| Covered branches: | 215 |
 | Total branches: | 223 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
 
@@ -35,7 +35,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Application**|**94.6%**|**94.1%**|
+|**Oficina.Application**|**94.6%**|**95%**|
 |Oficina.Application.Atendimento.AberturaOsDto|100%||
 |Oficina.Application.Atendimento.AbrirOsRequest|100%||
 |Oficina.Application.Atendimento.AcompanhamentoDto|100%||
@@ -71,7 +71,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Cadastro.VeiculoDto|100%||
 |Oficina.Application.Cadastro.VeiculoRequest|100%||
 |Oficina.Application.Cadastro.VeiculoService|100%|100%|
-|Oficina.Application.Catalogo.ServicoCatalogoService|100%|87.5%|
+|Oficina.Application.Catalogo.ServicoCatalogoService|100%|100%|
 |Oficina.Application.Catalogo.ServicoDto|100%||
 |Oficina.Application.Catalogo.ServicoRequest|100%||
 |Oficina.Application.Comum.ConflitoException|100%||
@@ -87,11 +87,11 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Estoque.MovimentacaoDto|100%||
 
 </details>
-<details><summary>Oficina.Domain - 95.1%</summary>
+<details><summary>Oficina.Domain - 95.3%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Domain**|**95.1%**|**97%**|
+|**Oficina.Domain**|**95.3%**|**98%**|
 |Oficina.Domain.Atendimento.DiagnosticoIniciado|100%||
 |Oficina.Domain.Atendimento.HistoricoStatus|78.5%||
 |Oficina.Domain.Atendimento.LinhaOrcamento|85%||
@@ -118,7 +118,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Domain.Comum.Dinheiro|100%|100%|
 |Oficina.Domain.Comum.Entidade|100%||
 |Oficina.Domain.Comum.RegraDeNegocioException|100%||
-|Oficina.Domain.Comum.Texto|90.9%|90%|
+|Oficina.Domain.Comum.Texto|100%|100%|
 |Oficina.Domain.Comum.Usuario|63.6%||
 |Oficina.Domain.Estoque.EstoqueAjustado|100%||
 |Oficina.Domain.Estoque.EstoqueBaixado|100%||
@@ -136,30 +136,30 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |||
 |:---|:---|
-| Generated on: | 30/11/2026 - 12:29:39 |
-| Coverage date: | 30/11/2026 - 12:28:43 - 30/11/2026 - 12:29:34 |
+| Generated on: | 30/11/2026 - 12:54:23 |
+| Coverage date: | 30/11/2026 - 12:53:36 - 30/11/2026 - 12:54:19 |
 | Parser: | MultiReport (2x Cobertura) |
 | Assemblies: | 4 |
 | Classes: | 128 |
 | Files: | 64 |
-| **Line coverage:** | 99.2% (1458 of 1469) |
-| Covered lines: | 1458 |
-| Uncovered lines: | 11 |
-| Coverable lines: | 1469 |
-| Total lines: | 3107 |
-| **Branch coverage:** | 93.9% (296 of 315) |
-| Covered branches: | 296 |
-| Total branches: | 315 |
+| **Line coverage:** | 99.1% (1463 of 1475) |
+| Covered lines: | 1463 |
+| Uncovered lines: | 12 |
+| Coverable lines: | 1475 |
+| Total lines: | 3120 |
+| **Branch coverage:** | 95% (290 of 305) |
+| Covered branches: | 290 |
+| Total branches: | 305 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
 
 </details>
 
 ## Coverage
-<details><summary>Oficina.Api - 98.1%</summary>
+<details><summary>Oficina.Api - 97.2%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Api**|**98.1%**|**84.6%**|
+|**Oficina.Api**|**97.2%**|**85.7%**|
 |Oficina.Api.Controllers.AcompanhamentoController|100%||
 |Oficina.Api.Controllers.AuthController|100%|100%|
 |Oficina.Api.Controllers.ClientesController|100%||
@@ -170,7 +170,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Api.Controllers.OrdensServicoController|100%||
 |Oficina.Api.Controllers.ServicosController|100%||
 |Oficina.Api.Controllers.VeiculosController|100%||
-|Oficina.Api.Erros.TratadorDeExcecoes|87%|76.4%|
+|Oficina.Api.Erros.TratadorDeExcecoes|82.3%|75%|
 |Oficina.Api.FiltroSegurancaSwagger|100%|100%|
 |Program|100%|100%|
 
@@ -179,7 +179,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Application**|**100%**|**98.3%**|
+|**Oficina.Application**|**100%**|**99.1%**|
 |Oficina.Application.Atendimento.AberturaOsDto|100%||
 |Oficina.Application.Atendimento.AbrirOsRequest|100%||
 |Oficina.Application.Atendimento.AcompanhamentoDto|100%||
@@ -215,7 +215,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Cadastro.VeiculoDto|100%||
 |Oficina.Application.Cadastro.VeiculoRequest|100%||
 |Oficina.Application.Cadastro.VeiculoService|100%|100%|
-|Oficina.Application.Catalogo.ServicoCatalogoService|100%|87.5%|
+|Oficina.Application.Catalogo.ServicoCatalogoService|100%|100%|
 |Oficina.Application.Catalogo.ServicoDto|100%||
 |Oficina.Application.Catalogo.ServicoRequest|100%||
 |Oficina.Application.Comum.ConflitoException|100%||
@@ -231,11 +231,11 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Estoque.MovimentacaoDto|100%||
 
 </details>
-<details><summary>Oficina.Domain - 98.9%</summary>
+<details><summary>Oficina.Domain - 99.1%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Domain**|**98.9%**|**98%**|
+|**Oficina.Domain**|**99.1%**|**99%**|
 |Oficina.Domain.Atendimento.DiagnosticoIniciado|100%||
 |Oficina.Domain.Atendimento.HistoricoStatus|100%||
 |Oficina.Domain.Atendimento.LinhaOrcamento|100%||
@@ -262,7 +262,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Domain.Comum.Dinheiro|100%|100%|
 |Oficina.Domain.Comum.Entidade|100%||
 |Oficina.Domain.Comum.RegraDeNegocioException|100%||
-|Oficina.Domain.Comum.Texto|90.9%|90%|
+|Oficina.Domain.Comum.Texto|100%|100%|
 |Oficina.Domain.Comum.Usuario|90.9%||
 |Oficina.Domain.Estoque.EstoqueAjustado|100%||
 |Oficina.Domain.Estoque.EstoqueBaixado|100%||
