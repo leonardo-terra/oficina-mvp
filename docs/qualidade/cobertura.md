@@ -1,6 +1,6 @@
 # Cobertura de testes
 
-Gerado por `scripts/cobertura.ps1` sobre o commit `460453d`.
+Gerado por `scripts/cobertura.ps1` sobre o commit `ec553aa`.
 
 Os **domínios críticos** são `Oficina.Domain` e `Oficina.Application`. O build falha se qualquer um
 deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
@@ -12,17 +12,17 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |||
 |:---|:---|
-| Generated on: | 30/11/2026 - 12:08:04 |
-| Coverage date: | 30/11/2026 - 12:07:07 |
+| Generated on: | 30/11/2026 - 12:29:37 |
+| Coverage date: | 30/11/2026 - 12:28:43 |
 | Parser: | Cobertura |
 | Assemblies: | 2 |
-| Classes: | 83 |
+| Classes: | 82 |
 | Files: | 34 |
-| **Line coverage:** | 95.1% (855 of 899) |
-| Covered lines: | 855 |
-| Uncovered lines: | 44 |
-| Coverable lines: | 899 |
-| Total lines: | 1807 |
+| **Line coverage:** | 94.9% (860 of 906) |
+| Covered lines: | 860 |
+| Uncovered lines: | 46 |
+| Coverable lines: | 906 |
+| Total lines: | 1813 |
 | **Branch coverage:** | 95.5% (213 of 223) |
 | Covered branches: | 213 |
 | Total branches: | 223 |
@@ -31,11 +31,11 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 </details>
 
 ## Coverage
-<details><summary>Oficina.Application - 95%</summary>
+<details><summary>Oficina.Application - 94.6%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Application**|**95%**|**94.1%**|
+|**Oficina.Application**|**94.6%**|**94.1%**|
 |Oficina.Application.Atendimento.AberturaOsDto|100%||
 |Oficina.Application.Atendimento.AbrirOsRequest|100%||
 |Oficina.Application.Atendimento.AcompanhamentoDto|100%||
@@ -51,8 +51,7 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Atendimento.LinhaOrcamentoDto|100%||
 |Oficina.Application.Atendimento.LinhaPublicaDto|100%||
 |Oficina.Application.Atendimento.NotificarOrcamentoGerado|100%||
-|Oficina.Application.Atendimento.OrcamentoDetalheDto|0%||
-|Oficina.Application.Atendimento.OrcamentoDto|100%||
+|Oficina.Application.Atendimento.OrcamentoDto|76.4%||
 |Oficina.Application.Atendimento.OrcamentoPublicoDto|100%||
 |Oficina.Application.Atendimento.OrdemServicoDetalheDto|0%||
 |Oficina.Application.Atendimento.OrdemServicoResumoDto|0%||
@@ -137,30 +136,30 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 
 |||
 |:---|:---|
-| Generated on: | 30/11/2026 - 12:08:06 |
-| Coverage date: | 30/11/2026 - 12:07:07 - 30/11/2026 - 12:08:01 |
+| Generated on: | 30/11/2026 - 12:29:39 |
+| Coverage date: | 30/11/2026 - 12:28:43 - 30/11/2026 - 12:29:34 |
 | Parser: | MultiReport (2x Cobertura) |
 | Assemblies: | 4 |
-| Classes: | 129 |
+| Classes: | 128 |
 | Files: | 64 |
-| **Line coverage:** | 99.1% (1436 of 1449) |
-| Covered lines: | 1436 |
-| Uncovered lines: | 13 |
-| Coverable lines: | 1449 |
-| Total lines: | 3086 |
-| **Branch coverage:** | 93.9% (294 of 313) |
-| Covered branches: | 294 |
-| Total branches: | 313 |
+| **Line coverage:** | 99.2% (1458 of 1469) |
+| Covered lines: | 1458 |
+| Uncovered lines: | 11 |
+| Coverable lines: | 1469 |
+| Total lines: | 3107 |
+| **Branch coverage:** | 93.9% (296 of 315) |
+| Covered branches: | 296 |
+| Total branches: | 315 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
 
 </details>
 
 ## Coverage
-<details><summary>Oficina.Api - 98%</summary>
+<details><summary>Oficina.Api - 98.1%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Api**|**98%**|**84%**|
+|**Oficina.Api**|**98.1%**|**84.6%**|
 |Oficina.Api.Controllers.AcompanhamentoController|100%||
 |Oficina.Api.Controllers.AuthController|100%|100%|
 |Oficina.Api.Controllers.ClientesController|100%||
@@ -176,11 +175,11 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Program|100%|100%|
 
 </details>
-<details><summary>Oficina.Application - 99.5%</summary>
+<details><summary>Oficina.Application - 100%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Oficina.Application**|**99.5%**|**98.3%**|
+|**Oficina.Application**|**100%**|**98.3%**|
 |Oficina.Application.Atendimento.AberturaOsDto|100%||
 |Oficina.Application.Atendimento.AbrirOsRequest|100%||
 |Oficina.Application.Atendimento.AcompanhamentoDto|100%||
@@ -196,7 +195,6 @@ deles ficar abaixo de 80% de linhas, medidos apenas pelos testes unitários.
 |Oficina.Application.Atendimento.LinhaOrcamentoDto|100%||
 |Oficina.Application.Atendimento.LinhaPublicaDto|100%||
 |Oficina.Application.Atendimento.NotificarOrcamentoGerado|100%||
-|Oficina.Application.Atendimento.OrcamentoDetalheDto|0%||
 |Oficina.Application.Atendimento.OrcamentoDto|100%||
 |Oficina.Application.Atendimento.OrcamentoPublicoDto|100%||
 |Oficina.Application.Atendimento.OrdemServicoDetalheDto|100%||
