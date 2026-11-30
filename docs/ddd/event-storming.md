@@ -1,6 +1,7 @@
 # Event Storming
 
-Primeira versão, escrita antes do código. É a base do quadro no Miro e é revisada no fim do projeto.
+Escrito antes do código e revisado sobre a versão implementada. É a base do quadro no Miro. A ligação de cada
+comando, evento e política com o código está em [rastreabilidade.md](rastreabilidade.md).
 
 **Legenda:** 👤 Ator · 🟦 Comando · 🟨 Agregado · 🟧 Evento de domínio · 🟪 Política ou regra · 🟩 Modelo de leitura · 🌐 Sistema externo
 
@@ -12,7 +13,7 @@ Primeira versão, escrita antes do código. É a base do quadro no Miro e é rev
 | 2 | Administrador | Iniciar diagnóstico | OrdemServico | `DiagnosticoIniciado` | Só a partir de Recebida | Ajustar itens |
 | 3 | Administrador | Incluir ou remover serviço, peça ou insumo | OrdemServico | — | Só em Recebida ou Em diagnóstico. Item repetido soma quantidade (1 a 1000) e mantém o preço da primeira inclusão | Concluir diagnóstico |
 | 4 | Administrador | Concluir diagnóstico (gerar orçamento) | OrdemServico | `OrcamentoGerado` | Exige ao menos um item. Total automático, preços copiados. Passa a **Aguardando aprovação** | Política 5 |
-| 5 | Sistema | Disponibilizar orçamento | — | — | Quando `OrcamentoGerado`, notificar o cliente (🌐 notificador; no MVP, registro em log). O orçamento fica na API de acompanhamento | Cliente decide |
+| 5 | Sistema | Disponibilizar orçamento | — | — | Quando `OrcamentoGerado`, notificar o cliente (🌐 notificador, `NotificarOrcamentoGerado`; no MVP, registro em log). Falha na notificação não desfaz o orçamento. O orçamento fica na API de acompanhamento | Cliente decide |
 
 ```mermaid
 flowchart LR
@@ -77,3 +78,4 @@ flowchart LR
 | Como medir o tempo médio? | Da aprovação à finalização, só em OS executadas; é medido por OS, não por serviço |
 | Como funciona a exclusão? | Física quando não há vínculo; com vínculo, é recusada |
 | Reparos adicionais durante a execução? | Fora do MVP |
+| E duas operações simultâneas? | Concorrência otimista: quem leu dados desatualizados recebe conflito e repete |

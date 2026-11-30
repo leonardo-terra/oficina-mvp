@@ -35,7 +35,7 @@ flowchart TB
 | `Veiculo` | — | `Placa` |
 | `ServicoCatalogo` | — | `Dinheiro` |
 | `ItemEstoque` | `MovimentacaoEstoque` | `Dinheiro` |
-| `OrdemServico` | `Orcamento` | `LinhaServico`, `LinhaPeca`, `LinhaOrcamento`, `HistoricoStatus`, `Dinheiro` |
+| `OrdemServico` | `LinhaServico`, `LinhaPeca`, `Orcamento`, `LinhaOrcamento`, `HistoricoStatus` | `Dinheiro` |
 
 ```mermaid
 classDiagram
@@ -95,7 +95,11 @@ classDiagram
     ServicoCatalogo "1" <.. "0..*" OrdemServico : LinhaServico
     ItemEstoque "1" <.. "0..*" OrdemServico : LinhaPeca
     ItemEstoque "1" *-- "0..*" MovimentacaoEstoque
+    OrdemServico "1" *-- "0..*" LinhaServico
+    OrdemServico "1" *-- "0..*" LinhaPeca
+    OrdemServico "1" *-- "0..*" HistoricoStatus
     OrdemServico "1" *-- "0..*" Orcamento
+    Orcamento "1" *-- "1..*" LinhaOrcamento
 ```
 
 ## Estados da Ordem de Serviço
