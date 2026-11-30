@@ -1,0 +1,32 @@
+{
+  // Tarefas são comandos que o VS Code sabe executar. O F5 chama "preparar-depuracao" antes de abrir a API.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "subir-banco",
+      "type": "process",
+      "command": "docker",
+      // --wait só termina quando o healthcheck do PostgreSQL passa, então a API não sobe antes do banco.
+      "args": [
+        "compose", "-f", "docker-compose.yml", "-f", "docker-compose.debug.yml",
+        "up", "-d", "--wait", "db"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "compilar",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "src/Oficina.Api/Oficina.Api.csproj"],
+      // Faz os erros de compilação aparecerem na aba "Problemas".
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "preparar-depuracao",
+      "dependsOn": ["subir-banco", "compilar"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -76,6 +76,25 @@ administrador são aplicados na inicialização. Para apagar tudo, inclusive os 
 
 > A senha do PostgreSQL é definida quando o volume é criado. Se mudar `POSTGRES_PASSWORD` depois, recrie o volume.
 
+### Depurar no VS Code (F5)
+
+Para usar pontos de parada, a API roda fora do Docker e só o banco fica em um container. Requer o SDK do .NET 10 e
+a extensão C#.
+
+1. Preencha o `.env`, como acima.
+2. Copie as credenciais para o *user-secrets* do .NET (uma vez, e sempre que mudar o `.env`):
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/configurar-debug.ps1
+   ```
+
+   O script é para Windows. Em outros sistemas, use `dotnet user-secrets set` com as chaves
+   `ConnectionStrings:Oficina` (porta 5433), `Jwt:Chave`, `Admin:Email` e `Admin:Senha`.
+3. Abra a pasta do repositório no VS Code e pressione **F5**. O Swagger abre em `http://localhost:5266/swagger`.
+
+O F5 sobe o banco em `127.0.0.1:5433` (`docker-compose.debug.yml`), compila e inicia a API. Encerrar a depuração
+não para o banco; para isso, use `docker compose down`.
+
 ## Autenticação
 
 Não há credenciais fixas no repositório: o administrador é o que você definiu em `ADMIN_EMAIL` e `ADMIN_SENHA`.
