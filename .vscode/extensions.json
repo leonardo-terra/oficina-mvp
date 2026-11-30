@@ -1,0 +1,4 @@
+{
+  // O VS Code sugere estas extensões a quem abrir o projeto.
+  "recommendations": ["ms-dotnettools.csharp"]
+}

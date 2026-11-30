@@ -1,0 +1,10 @@
+# Usado somente para depurar a API fora do Docker (F5 no VS Code).
+# O Compose junta este arquivo ao docker-compose.yml e acrescenta apenas a porta do banco.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.debug.yml up -d --wait db
+services:
+  db:
+    ports:
+      # porta na sua máquina : porta dentro do container.
+      # 5433 evita conflito com outro PostgreSQL na 5432; 127.0.0.1 impede acesso pela rede.
+      - "127.0.0.1:5433:5432"
