@@ -22,6 +22,228 @@ namespace Oficina.Infrastructure.Persistencia.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Oficina.Domain.Atendimento.HistoricoStatus", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("OcorridoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("OrdemServicoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Sequencia")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrdemServicoId", "Sequencia")
+                        .IsUnique();
+
+                    b.ToTable("OrdemServicoHistorico", (string)null);
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaOrcamento", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("OrcamentoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("PrecoUnitario")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ReferenciaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrcamentoId");
+
+                    b.ToTable("OrcamentoLinhas", (string)null);
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaPeca", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("ItemEstoqueId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("OrdemServicoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("PrecoUnitario")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemEstoqueId");
+
+                    b.HasIndex("OrdemServicoId", "ItemEstoqueId")
+                        .IsUnique();
+
+                    b.ToTable("OrdemServicoPecas", (string)null);
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaServico", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("OrdemServicoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("PrecoUnitario")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ServicoId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServicoId");
+
+                    b.HasIndex("OrdemServicoId", "ServicoId")
+                        .IsUnique();
+
+                    b.ToTable("OrdemServicoServicos", (string)null);
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.Orcamento", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("DecididoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("GeradoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MotivoRejeicao")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("OrdemServicoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Situacao")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrdemServicoId", "Numero")
+                        .IsUnique();
+
+                    b.ToTable("Orcamentos", (string)null);
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.OrdemServico", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClienteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CodigoAcompanhamento")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset>("CriadaEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("EntregueEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("FinalizadaEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("InicioExecucaoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Revisao")
+                        .HasColumnType("integer");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("VeiculoId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("CodigoAcompanhamento")
+                        .IsUnique();
+
+                    b.HasIndex("VeiculoId");
+
+                    b.HasIndex("Status", "CriadaEm");
+
+                    b.ToTable("OrdensServico", (string)null);
+                });
+
             modelBuilder.Entity("Oficina.Domain.Cadastro.Cliente", b =>
                 {
                     b.Property<Guid>("Id")
@@ -217,6 +439,78 @@ namespace Oficina.Infrastructure.Persistencia.Migrations
                     b.ToTable("MovimentacoesEstoque", (string)null);
                 });
 
+            modelBuilder.Entity("Oficina.Domain.Atendimento.HistoricoStatus", b =>
+                {
+                    b.HasOne("Oficina.Domain.Atendimento.OrdemServico", null)
+                        .WithMany("Historico")
+                        .HasForeignKey("OrdemServicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaOrcamento", b =>
+                {
+                    b.HasOne("Oficina.Domain.Atendimento.Orcamento", null)
+                        .WithMany("Linhas")
+                        .HasForeignKey("OrcamentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaPeca", b =>
+                {
+                    b.HasOne("Oficina.Domain.Estoque.ItemEstoque", null)
+                        .WithMany()
+                        .HasForeignKey("ItemEstoqueId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Oficina.Domain.Atendimento.OrdemServico", null)
+                        .WithMany("Pecas")
+                        .HasForeignKey("OrdemServicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.LinhaServico", b =>
+                {
+                    b.HasOne("Oficina.Domain.Atendimento.OrdemServico", null)
+                        .WithMany("Servicos")
+                        .HasForeignKey("OrdemServicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Oficina.Domain.Catalogo.ServicoCatalogo", null)
+                        .WithMany()
+                        .HasForeignKey("ServicoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.Orcamento", b =>
+                {
+                    b.HasOne("Oficina.Domain.Atendimento.OrdemServico", null)
+                        .WithMany("Orcamentos")
+                        .HasForeignKey("OrdemServicoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.OrdemServico", b =>
+                {
+                    b.HasOne("Oficina.Domain.Cadastro.Cliente", null)
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Oficina.Domain.Cadastro.Veiculo", null)
+                        .WithMany()
+                        .HasForeignKey("VeiculoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Oficina.Domain.Cadastro.Veiculo", b =>
                 {
                     b.HasOne("Oficina.Domain.Cadastro.Cliente", null)
@@ -233,6 +527,22 @@ namespace Oficina.Infrastructure.Persistencia.Migrations
                         .HasForeignKey("ItemEstoqueId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.Orcamento", b =>
+                {
+                    b.Navigation("Linhas");
+                });
+
+            modelBuilder.Entity("Oficina.Domain.Atendimento.OrdemServico", b =>
+                {
+                    b.Navigation("Historico");
+
+                    b.Navigation("Orcamentos");
+
+                    b.Navigation("Pecas");
+
+                    b.Navigation("Servicos");
                 });
 
             modelBuilder.Entity("Oficina.Domain.Estoque.ItemEstoque", b =>

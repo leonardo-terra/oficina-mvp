@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Oficina.Domain.Atendimento;
 using Oficina.Domain.Comum;
 using Oficina.Domain.Estoque;
 
@@ -10,6 +11,8 @@ public sealed class OficinaDbContext(DbContextOptions<OficinaDbContext> options)
     public DbSet<Usuario> Usuarios => Set<Usuario>();
 
     public DbSet<ItemEstoque> ItensEstoque => Set<ItemEstoque>();
+
+    public DbSet<OrdemServico> OrdensServico => Set<OrdemServico>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
