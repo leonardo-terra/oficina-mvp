@@ -3479,6 +3479,19 @@
               "$ref": "#/components/schemas/LinhaOrcamentoDto"
             },
             "nullable": true
+          },
+          "geradoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decididoEm": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "motivoRejeicao": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
