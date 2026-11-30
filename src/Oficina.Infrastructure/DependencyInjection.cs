@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Oficina.Application.Auth;
 using Oficina.Application.Cadastro;
+using Oficina.Application.Catalogo;
 using Oficina.Application.Comum;
 using Oficina.Infrastructure.Persistencia;
 using Oficina.Infrastructure.Persistencia.Repositorios;
@@ -31,6 +32,7 @@ public static class DependencyInjection
         servicos.AddScoped<IUsuarioRepository, UsuarioRepository>();
         servicos.AddScoped<IClienteRepository, ClienteRepository>();
         servicos.AddScoped<IVeiculoRepository, VeiculoRepository>();
+        servicos.AddScoped<IServicoCatalogoRepository, ServicoCatalogoRepository>();
         return servicos;
     }
 }
