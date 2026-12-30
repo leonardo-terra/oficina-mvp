@@ -9,6 +9,7 @@ public sealed record LoginRequest(string? Email, string? Senha);
 
 [ApiController]
 [Route("api/auth")]
+[Tags("Autenticação")]
 [AllowAnonymous]
 [EnableRateLimiting(Politicas.LimitePublico)]
 public sealed class AuthController(AuthService auth) : ControllerBase

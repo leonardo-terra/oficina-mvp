@@ -5,6 +5,7 @@ using Oficina.Application.Comum;
 namespace Oficina.Api.Controllers;
 
 [Route("api/ordens-servico")]
+[Tags("Ordens de serviço")]
 public sealed class ConsultasOrdemServicoController(ConsultasOrdemServico consultas) : ControllerAdministrativo
 {
     /// <summary>Lista as ordens de serviço, da mais antiga para a mais nova, com filtro por status.</summary>
@@ -23,6 +24,7 @@ public sealed class ConsultasOrdemServicoController(ConsultasOrdemServico consul
 }
 
 [Route("api/metricas")]
+[Tags("Métricas")]
 public sealed class MetricasController(ConsultasOrdemServico consultas) : ControllerAdministrativo
 {
     /// <summary>

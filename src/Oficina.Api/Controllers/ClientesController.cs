@@ -5,6 +5,7 @@ using Oficina.Application.Comum;
 namespace Oficina.Api.Controllers;
 
 [Route("api/clientes")]
+[Tags("Clientes")]
 public sealed class ClientesController(ClienteService servico) : ControllerAdministrativo
 {
     /// <summary>Cadastra um cliente identificado por CPF ou CNPJ.</summary>

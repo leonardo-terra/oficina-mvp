@@ -9,7 +9,7 @@
     "/api/acompanhamento/{codigo}": {
       "get": {
         "tags": [
-          "Acompanhamento"
+          "Acompanhamento (cliente)"
         ],
         "summary": "Consulta o andamento da ordem de serviço.",
         "parameters": [
@@ -59,7 +59,7 @@
     "/api/acompanhamento/{codigo}/orcamento/aprovacao": {
       "post": {
         "tags": [
-          "Acompanhamento"
+          "Acompanhamento (cliente)"
         ],
         "summary": "Aprova o orçamento. Exige o CPF/CNPJ do cliente da OS.",
         "parameters": [
@@ -138,7 +138,7 @@
     "/api/acompanhamento/{codigo}/orcamento/rejeicao": {
       "post": {
         "tags": [
-          "Acompanhamento"
+          "Acompanhamento (cliente)"
         ],
         "summary": "Rejeita o orçamento, com motivo opcional. Exige o CPF/CNPJ do cliente da OS.",
         "parameters": [
@@ -217,7 +217,7 @@
     "/api/auth/login": {
       "post": {
         "tags": [
-          "Auth"
+          "Autenticação"
         ],
         "summary": "Autentica o administrador e devolve um token JWT.",
         "requestBody": {
@@ -720,220 +720,10 @@
         ]
       }
     },
-    "/api/ordens-servico": {
-      "get": {
-        "tags": [
-          "ConsultasOrdemServico"
-        ],
-        "summary": "Lista as ordens de serviço, da mais antiga para a mais nova, com filtro por status.",
-        "parameters": [
-          {
-            "name": "status",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "pagina",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "default": 1
-            }
-          },
-          {
-            "name": "tamanho",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "default": 20
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrdemServicoResumoDtoPagina"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "OrdensServico"
-        ],
-        "summary": "Abre uma OS para um cliente identificado por CPF/CNPJ, cadastrando o veículo se preciso.",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AbrirOsRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AbrirOsRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/AbrirOsRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AberturaOsDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/ordens-servico/{id}": {
-      "get": {
-        "tags": [
-          "ConsultasOrdemServico"
-        ],
-        "summary": "Detalha uma ordem de serviço. O documento do cliente vem mascarado.",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrdemServicoDetalheDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
     "/api/itens-estoque": {
       "post": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Cadastra uma peça ou um insumo.",
         "requestBody": {
@@ -1005,7 +795,7 @@
       },
       "get": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Lista peças e insumos com o saldo atual.",
         "parameters": [
@@ -1060,7 +850,7 @@
     "/api/itens-estoque/{id}": {
       "get": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Detalha um item.",
         "parameters": [
@@ -1124,7 +914,7 @@
       },
       "put": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Atualiza nome, tipo e preço. O saldo só muda por movimentações.",
         "parameters": [
@@ -1207,7 +997,7 @@
       },
       "delete": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Exclui um item sem saídas e sem uso em ordens de serviço.",
         "parameters": [
@@ -1276,7 +1066,7 @@
     "/api/itens-estoque/{id}/entradas": {
       "post": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Registra a entrada de unidades no estoque.",
         "parameters": [
@@ -1361,7 +1151,7 @@
     "/api/itens-estoque/{id}/ajustes": {
       "post": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Ajusta o saldo após contagem, com motivo obrigatório.",
         "parameters": [
@@ -1446,7 +1236,7 @@
     "/api/itens-estoque/{id}/movimentacoes": {
       "get": {
         "tags": [
-          "ItensEstoque"
+          "Estoque"
         ],
         "summary": "Histórico de movimentações, da mais antiga para a mais nova.",
         "parameters": [
@@ -1530,7 +1320,7 @@
     "/api/metricas/tempo-medio-execucao": {
       "get": {
         "tags": [
-          "Metricas"
+          "Métricas"
         ],
         "summary": "Tempo médio, em minutos, entre a aprovação e a finalização das OS executadas.\nPode filtrar por serviço e por período de finalização (datas ISO 8601).",
         "parameters": [
@@ -1598,10 +1388,220 @@
         ]
       }
     },
+    "/api/ordens-servico": {
+      "get": {
+        "tags": [
+          "Ordens de serviço"
+        ],
+        "summary": "Lista as ordens de serviço, da mais antiga para a mais nova, com filtro por status.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "tamanho",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdemServicoResumoDtoPagina"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Ordens de serviço"
+        ],
+        "summary": "Abre uma OS para um cliente identificado por CPF/CNPJ, cadastrando o veículo se preciso.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbrirOsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbrirOsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbrirOsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AberturaOsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/ordens-servico/{id}": {
+      "get": {
+        "tags": [
+          "Ordens de serviço"
+        ],
+        "summary": "Detalha uma ordem de serviço. O documento do cliente vem mascarado.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdemServicoDetalheDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/ordens-servico/{id}/diagnostico": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Inicia o diagnóstico (Recebida → Em diagnóstico).",
         "parameters": [
@@ -1667,7 +1667,7 @@
     "/api/ordens-servico/{id}/servicos": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Inclui um serviço. Repetir o serviço soma a quantidade.",
         "parameters": [
@@ -1752,7 +1752,7 @@
     "/api/ordens-servico/{id}/pecas": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Inclui uma peça ou insumo. Repetir o item soma a quantidade.",
         "parameters": [
@@ -1837,7 +1837,7 @@
     "/api/ordens-servico/{id}/servicos/{servicoId}": {
       "delete": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Remove um serviço da OS.",
         "parameters": [
@@ -1912,7 +1912,7 @@
     "/api/ordens-servico/{id}/orcamento": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Conclui o diagnóstico e gera o orçamento (→ Aguardando aprovação).",
         "parameters": [
@@ -1978,7 +1978,7 @@
     "/api/ordens-servico/{id}/encerramento-sem-execucao": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Encerra a OS cujo último orçamento foi rejeitado (→ Finalizada).",
         "parameters": [
@@ -2044,7 +2044,7 @@
     "/api/ordens-servico/{id}/finalizacao": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Finaliza a execução (Em execução → Finalizada).",
         "parameters": [
@@ -2110,7 +2110,7 @@
     "/api/ordens-servico/{id}/entrega": {
       "post": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Registra a entrega do veículo (Finalizada → Entregue).",
         "parameters": [
@@ -2176,7 +2176,7 @@
     "/api/ordens-servico/{id}/pecas/{itemId}": {
       "delete": {
         "tags": [
-          "OrdensServico"
+          "Ordens de serviço"
         ],
         "summary": "Remove uma peça ou insumo da OS.",
         "parameters": [
@@ -2251,7 +2251,7 @@
     "/api/servicos": {
       "post": {
         "tags": [
-          "Servicos"
+          "Serviços"
         ],
         "summary": "Cadastra um serviço do catálogo.",
         "requestBody": {
@@ -2323,7 +2323,7 @@
       },
       "get": {
         "tags": [
-          "Servicos"
+          "Serviços"
         ],
         "summary": "Lista os serviços em ordem alfabética.",
         "parameters": [
@@ -2378,7 +2378,7 @@
     "/api/servicos/{id}": {
       "get": {
         "tags": [
-          "Servicos"
+          "Serviços"
         ],
         "summary": "Detalha um serviço.",
         "parameters": [
@@ -2442,7 +2442,7 @@
       },
       "put": {
         "tags": [
-          "Servicos"
+          "Serviços"
         ],
         "summary": "Atualiza um serviço. Orçamentos já gerados mantêm o preço anterior.",
         "parameters": [
@@ -2535,7 +2535,7 @@
       },
       "delete": {
         "tags": [
-          "Servicos"
+          "Serviços"
         ],
         "summary": "Exclui um serviço que não esteja em nenhuma ordem de serviço.",
         "parameters": [
@@ -2604,7 +2604,7 @@
     "/api/veiculos": {
       "post": {
         "tags": [
-          "Veiculos"
+          "Veículos"
         ],
         "summary": "Cadastra um veículo de um cliente.",
         "requestBody": {
@@ -2686,7 +2686,7 @@
       },
       "get": {
         "tags": [
-          "Veiculos"
+          "Veículos"
         ],
         "summary": "Lista veículos, opcionalmente de um cliente.",
         "parameters": [
@@ -2749,7 +2749,7 @@
     "/api/veiculos/{id}": {
       "get": {
         "tags": [
-          "Veiculos"
+          "Veículos"
         ],
         "summary": "Detalha um veículo.",
         "parameters": [
@@ -2813,7 +2813,7 @@
       },
       "put": {
         "tags": [
-          "Veiculos"
+          "Veículos"
         ],
         "summary": "Atualiza marca, modelo e ano. A placa não muda.",
         "parameters": [
@@ -2896,7 +2896,7 @@
       },
       "delete": {
         "tags": [
-          "Veiculos"
+          "Veículos"
         ],
         "summary": "Exclui um veículo sem ordens de serviço.",
         "parameters": [
@@ -3934,31 +3934,28 @@
   },
   "tags": [
     {
-      "name": "Acompanhamento"
+      "name": "Acompanhamento (cliente)"
     },
     {
-      "name": "Auth"
+      "name": "Autenticação"
     },
     {
       "name": "Clientes"
     },
     {
-      "name": "ConsultasOrdemServico"
+      "name": "Estoque"
     },
     {
-      "name": "OrdensServico"
+      "name": "Métricas"
     },
     {
-      "name": "ItensEstoque"
+      "name": "Ordens de serviço"
     },
     {
-      "name": "Metricas"
+      "name": "Serviços"
     },
     {
-      "name": "Servicos"
-    },
-    {
-      "name": "Veiculos"
+      "name": "Veículos"
     }
   ]
 }

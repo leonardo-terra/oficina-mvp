@@ -5,6 +5,7 @@ using Oficina.Application.Estoque;
 namespace Oficina.Api.Controllers;
 
 [Route("api/itens-estoque")]
+[Tags("Estoque")]
 public sealed class ItensEstoqueController(EstoqueService servico) : ControllerAdministrativo
 {
     /// <summary>Cadastra uma peça ou um insumo.</summary>

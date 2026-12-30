@@ -4,6 +4,7 @@ using Oficina.Application.Atendimento;
 namespace Oficina.Api.Controllers;
 
 [Route("api/ordens-servico")]
+[Tags("Ordens de serviço")]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
 public sealed class OrdensServicoController(OrdemServicoService servico) : ControllerAdministrativo

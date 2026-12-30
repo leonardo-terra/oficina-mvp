@@ -16,6 +16,7 @@ using Oficina.Application.Estoque;
 using Oficina.Infrastructure;
 using Oficina.Infrastructure.Persistencia;
 using Oficina.Infrastructure.Seguranca;
+using Swashbuckle.AspNetCore.SwaggerUI;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
@@ -115,7 +116,13 @@ app.UseExceptionHandler();
 if (app.Configuration.GetValue("Swagger:Habilitado", true))
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(o =>
+    {
+        o.EnablePersistAuthorization();
+        o.DisplayRequestDuration();
+        o.EnableFilter();
+        o.DocExpansion(DocExpansion.None);
+    });
 }
 
 app.UseAuthentication();

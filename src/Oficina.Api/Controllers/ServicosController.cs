@@ -5,6 +5,7 @@ using Oficina.Application.Comum;
 namespace Oficina.Api.Controllers;
 
 [Route("api/servicos")]
+[Tags("Serviços")]
 public sealed class ServicosController(ServicoCatalogoService servico) : ControllerAdministrativo
 {
     /// <summary>Cadastra um serviço do catálogo.</summary>

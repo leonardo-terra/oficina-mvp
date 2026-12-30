@@ -8,6 +8,7 @@ namespace Oficina.Api.Controllers;
 /// <summary>APIs do cliente. Não usam JWT: a credencial é o código de acompanhamento.</summary>
 [ApiController]
 [Route("api/acompanhamento/{codigo}")]
+[Tags("Acompanhamento (cliente)")]
 [AllowAnonymous]
 [EnableRateLimiting(Politicas.LimitePublico)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
